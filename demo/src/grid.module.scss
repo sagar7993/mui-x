@@ -1,0 +1,33 @@
+// Our grid lives in a themed panel: cells draw a bottom border,
+// and the empty area below the rows must blend with the panel.
+.panel {
+  height: 360px;
+  padding: 12px;
+  background: #f4f6fb;
+  border-radius: 8px;
+}
+
+.grid {
+  background: #f4f6fb;
+
+  :global(.MuiDataGrid-cell) {
+    border-bottom: 1px solid #c9d1e4;
+  }
+}
+
+// BEFORE: we can only reach the filler with a global MUI class name
+// plus a structural selector (undocumented, may break on any release).
+.hackedGrid {
+  :global(.MuiDataGrid-filler) {
+    :empty {
+      border-width: 0;
+    }
+  }
+}
+
+// AFTER: classes.filler is scoped by CSS modules, like every other class.
+.filler {
+  :empty {
+    border-width: 0;
+  }
+}
