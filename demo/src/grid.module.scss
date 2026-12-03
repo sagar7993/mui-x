@@ -1,18 +1,16 @@
-// Our grid lives in a themed panel: cells draw a bottom border,
-// and the empty area below the rows must blend with the panel.
+// Our grid lives in a themed panel. Rows are separated by the grid's own
+// borders, and the empty area below the last row must blend with the panel
+// (no extra divider where there is no row).
 .panel {
-  height: 360px;
+  height: 330px;
   padding: 12px;
   background: #f4f6fb;
   border-radius: 8px;
 }
 
-.grid {
+.grid.grid {
   background: #f4f6fb;
-
-  :global(.MuiDataGrid-cell) {
-    border-bottom: 1px solid #c9d1e4;
-  }
+  --DataGrid-t-color-border-base: #6f84b8;
 }
 
 // BEFORE: we can only reach the filler with a global MUI class name
